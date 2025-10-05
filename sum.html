@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сумма цифр числа</title>
+    <style>
+        body { font-family: Arial; max-width: 400px; margin: 50px auto; padding: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 8px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; margin-top: 10px; }
+        .result { margin-top: 20px; padding: 15px; background: #f0f0f0; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h2>Сумма цифр числа</h2>
+    <form>
+        <div class="form-group">
+            <label>Введите число:</label>
+            <input type="number" id="numberInput" step="1" required>
+        </div>
+        <button type="button" onclick="calculateDigitSum()">Найти сумму цифр</button>
+    </form>
+    <div id="result" class="result"></div>
+
+    <script>
+        function calculateDigitSum() {
+            const numberInput = document.getElementById('numberInput').value;
+            const result = document.getElementById('result');
+            
+            const numberStr = Math.abs(parseInt(numberInput)).toString();
+            
+            if (isNaN(numberStr) || numberStr === '') {
+                result.innerHTML = '<span class="error">Пожалуйста, введите корректное число</span>';
+                return;
+            }
+            
+            let sum = 0;
+            for (let i = 0; i < numberStr.length; i++) {
+                sum += parseInt(numberStr[i]);
+            }
+            
+            result.innerHTML = `Сумма цифр числа ${numberInput} равна: <strong>${sum}</strong>`;
+        }
+    </script>
+</body>
+</html>
